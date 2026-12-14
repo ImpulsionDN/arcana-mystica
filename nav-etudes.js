@@ -45,6 +45,21 @@
     );
   }
 
+  // Lien « Nos livres » mis en avant, inséré juste après « Nos études ».
+  function ajouterLivres(menu, reference) {
+    if (menu.querySelector('a.nav-livres')) return;
+    var a = document.createElement('a');
+    a.href = 'livres.html';
+    a.className = 'nav-livres';
+    a.textContent = 'Nos livres';
+    a.style.cssText = 'color:var(--gold-deep);font-weight:600;border:1px solid var(--gold);border-radius:999px;padding:3px 12px;white-space:nowrap';
+    var sep = document.createElement('span');
+    sep.className = 'sep';
+    sep.textContent = '·';
+    menu.insertBefore(a, reference);
+    menu.insertBefore(sep, reference);
+  }
+
   function injecter() {
     var menu = document.querySelector('nav.top .menu');
     if (!menu) return;
@@ -76,6 +91,7 @@
         : tirages.nextElementSibling;
       menu.insertBefore(groupe, reference);
       menu.insertBefore(sepApres, reference);
+      ajouterLivres(menu, reference);
     } else {
       // Repli : si "Tirages gratuits" n'est pas trouvé, on ajoute simplement en tête.
       var sepAvant = document.createElement('span');
