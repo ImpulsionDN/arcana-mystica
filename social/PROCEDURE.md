@@ -15,6 +15,10 @@ sur Instagram (oracle_arcana), Pinterest et TikTok (Oracle Arcana · Voyance), v
 
 1. **Anti-doublon.** Lire `social/journal.json`. Si une entrée porte déjà la date du jour, s'arrêter : rien à faire.
    Vérifier aussi avec `getScheduledPosts` (du jour à J+1) qu'aucun post n'est déjà programmé à 10h00 aujourd'hui.
+   **Santé des publications.** Avec `getScheduledPosts` sur les 3 jours précédents, regarder le statut de chaque réseau.
+   Si un post est en `ERROR` (par exemple « You have reached your Metricool account limit »), le signaler en première
+   ligne du compte rendu et par notification à Denis, avec les dates concernées. Comparer aussi `social/journal.json`
+   au calendrier : signaler tout jour manquant depuis la dernière entrée.
 2. **Visuel.** `python3 social/generer.py` (Playwright et Chromium sont déjà installés ; les polices sont dans
    `social/polices`). Le script choisit le prochain sujet et affiche une fiche JSON. Ouvrir l'image produite
    (`image_locale`) pour vérifier qu'elle est lisible et sans défaut.
